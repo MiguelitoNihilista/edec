@@ -1,0 +1,104 @@
+/*
+ * Theme Name:        EDEC Memphis
+ * Theme URI:         https://eldiscoescultura.org
+ * Author:            Miguel Ángel Vázquez Flores
+ * Author URI:        https://eldiscoescultura.org
+ * Description:       A block-based WordPress theme cloning the MMaesthetic.
+ *                    Built for WordPress 7.0+ with Gutenberg full-site editing.
+ * Version:           1.0.0
+ * Requires at least: 6.5
+ * Tested up to:      7.0
+ * Requires PHP:      8.1
+ * License:           GNU General Public License v2 or later
+ * License URI:       http://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       memphis-clone
+ *
+ * This file is intentionally minimal. All design tokens live in theme.json.
+ * Additional styles are in assets/css/editor-styles.css (enqueued below).
+ */
+
+/* =============================================================================
+   RESET & BASE
+   Minimal reset to ensure consistency across browsers. The block editor
+   already provides most normalisation, so we only add what's missing.
+   ============================================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* Padding and border are included in element width */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #000000; /* Global black base — matches Memphis Milano */
+  color: #ffffff;
+  font-family: var(--wp--preset--font-family--franklingothic, sans-serif);
+  font-family: var(--wp--preset--font-family--mexcellent, sans-serif);
+  font-family: var(--wp--preset--font-family--orange_typewriter, sans-serif);
+  -webkit-font-smoothing: antialiased; /* Crisp text rendering on macOS/iOS */
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ensure images are never wider than their container */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Remove default list styling for navigation lists */
+ul, ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Remove default anchor text-decoration site-wide;
+   re-add where appropriate in component styles */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover,
+a:focus {
+  text-decoration: underline; /* Accessibility: always show focus indication */
+}
+
+/* =============================================================================
+   ACCESSIBILITY HELPERS
+   These classes are used by WordPress core skip-link and screen-reader text.
+   Never remove them — they are essential for keyboard and screen-reader users.
+   ============================================================================= */
+
+/* Screen-reader only text: visually hidden but readable by assistive tech */
+.screen-reader-text {
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  word-wrap: normal !important;
+}
+
+/* Show skip-link on keyboard focus (Tab key) */
+.skip-link:focus {
+  clip: auto !important;
+  clip-path: none;
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  height: auto;
+  left: 6px;
+  padding: 15px 23px 14px;
+  top: 7px;
+  width: auto;
+  z-index: 100000;
+  background-color: #ffffff;
+  color: #000000;
+}
